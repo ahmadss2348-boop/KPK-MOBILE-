@@ -1,16 +1,1410 @@
-:root{--bg:#070b12;--card:#111927;--line:#26344a;--cyan:#22e3d6;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:#fff;font:17px/1.6 system-ui,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:16px}
-nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
-a{color:var(--cyan)}nav a{color:#fff;text-decoration:none}nav .logo{margin-right:auto;font-weight:800;font-size:1.4rem;color:var(--cyan)}
-h1{margin:26px 0 14px;line-height:1.2}
-button,input,select,textarea,.btn{font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:#fff;padding:10px 14px;max-width:100%}
-button,.btn{cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
-.cta{background:var(--cyan);color:#041413}
-form{display:grid;gap:10px;max-width:520px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:16px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
-.pic{font-size:4rem;text-align:center}.price{color:var(--cyan);font-weight:800;font-size:1.25rem}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left}
-footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--line)}
+<?php
+/**
+ * The template for displaying the footer.
+ *
+ * Contains the closing of the #content div and all content after.
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+?>
+<?php astra_content_bottom(); ?>
+	</div> <!-- ast-container -->
+	</div><!-- #content -->
+<?php
+	astra_content_after();
+
+	astra_footer_before();
+
+	astra_footer();
+
+	astra_footer_after();
+?>
+	</div><!-- #page -->
+<?php
+	astra_body_bottom();
+	wp_footer();
+?>
+	</body>
+</html>
+
+<?php
+/**
+ * Astra functions and definitions
+ *
+ * @link https://developer.wordpress.org/themes/basics/theme-functions/
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Define Constants
+ */
+define( 'ASTRA_THEME_VERSION', '4.14.6' );
+define( 'ASTRA_THEME_SETTINGS', 'astra-settings' );
+define( 'ASTRA_THEME_DIR', trailingslashit( get_template_directory() ) );
+define( 'ASTRA_THEME_URI', trailingslashit( esc_url( get_template_directory_uri() ) ) );
+define( 'ASTRA_THEME_ORG_VERSION', file_exists( ASTRA_THEME_DIR . 'inc/w-org-version.php' ) );
+
+/**
+ * Minimum Version requirement of the Astra Pro addon.
+ * This constant will be used to display the notice asking user to update the Astra addon to the version defined below.
+ */
+define( 'ASTRA_EXT_MIN_VER', '4.12.0' );
+
+/**
+ * Load in-house compatibility.
+ */
+if ( ASTRA_THEME_ORG_VERSION ) {
+	require_once ASTRA_THEME_DIR . 'inc/w-org-version.php';
+}
+
+/**
+ * Setup helper functions of Astra.
+ */
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-theme-options.php';
+require_once ASTRA_THEME_DIR . 'inc/core/class-theme-strings.php';
+require_once ASTRA_THEME_DIR . 'inc/core/common-functions.php';
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-icons.php';
+
+define( 'ASTRA_WEBSITE_BASE_URL', 'https://wpastra.com' );
+
+/**
+ * Update theme
+ */
+require_once ASTRA_THEME_DIR . 'inc/theme-update/astra-update-functions.php';
+require_once ASTRA_THEME_DIR . 'inc/theme-update/class-astra-theme-background-updater.php';
+
+/**
+ * Fonts Files
+ */
+require_once ASTRA_THEME_DIR . 'inc/customizer/class-astra-font-families.php';
+if ( is_admin() ) {
+	require_once ASTRA_THEME_DIR . 'inc/customizer/class-astra-fonts-data.php';
+}
+
+require_once ASTRA_THEME_DIR . 'inc/lib/webfont/class-astra-webfont-loader.php';
+require_once ASTRA_THEME_DIR . 'inc/lib/docs/class-astra-docs-loader.php';
+require_once ASTRA_THEME_DIR . 'inc/customizer/class-astra-fonts.php';
+
+require_once ASTRA_THEME_DIR . 'inc/dynamic-css/custom-menu-old-header.php';
+require_once ASTRA_THEME_DIR . 'inc/dynamic-css/container-layouts.php';
+require_once ASTRA_THEME_DIR . 'inc/dynamic-css/astra-icons.php';
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-walker-page.php';
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-enqueue-scripts.php';
+require_once ASTRA_THEME_DIR . 'inc/core/class-gutenberg-editor-css.php';
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-wp-editor-css.php';
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-command-palette.php';
+require_once ASTRA_THEME_DIR . 'inc/dynamic-css/block-editor-compatibility.php';
+require_once ASTRA_THEME_DIR . 'inc/dynamic-css/inline-on-mobile.php';
+require_once ASTRA_THEME_DIR . 'inc/dynamic-css/content-background.php';
+require_once ASTRA_THEME_DIR . 'inc/dynamic-css/dark-mode.php';
+require_once ASTRA_THEME_DIR . 'inc/class-astra-dynamic-css.php';
+require_once ASTRA_THEME_DIR . 'inc/class-astra-global-palette.php';
+
+// Enable NPS Survey only if the starter templates version is < 4.3.7 or > 4.4.4 to prevent fatal error.
+if ( ! defined( 'ASTRA_SITES_VER' ) || version_compare( ASTRA_SITES_VER, '4.3.7', '<' ) || version_compare( ASTRA_SITES_VER, '4.4.4', '>' ) ) {
+	// NPS Survey Integration
+	require_once ASTRA_THEME_DIR . 'inc/lib/class-astra-nps-notice.php';
+	require_once ASTRA_THEME_DIR . 'inc/lib/class-astra-nps-survey.php';
+}
+
+/**
+ * Custom template tags for this theme.
+ */
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-attr.php';
+require_once ASTRA_THEME_DIR . 'inc/template-tags.php';
+
+require_once ASTRA_THEME_DIR . 'inc/widgets.php';
+require_once ASTRA_THEME_DIR . 'inc/core/theme-hooks.php';
+require_once ASTRA_THEME_DIR . 'inc/admin-functions.php';
+require_once ASTRA_THEME_DIR . 'inc/class-astra-memory-limit-notice.php';
+require_once ASTRA_THEME_DIR . 'inc/core/sidebar-manager.php';
+
+/**
+ * Markup Functions
+ */
+require_once ASTRA_THEME_DIR . 'inc/markup-extras.php';
+require_once ASTRA_THEME_DIR . 'inc/extras.php';
+require_once ASTRA_THEME_DIR . 'inc/blog/blog-config.php';
+require_once ASTRA_THEME_DIR . 'inc/blog/blog.php';
+require_once ASTRA_THEME_DIR . 'inc/blog/single-blog.php';
+
+/**
+ * Markup Files
+ */
+require_once ASTRA_THEME_DIR . 'inc/template-parts.php';
+require_once ASTRA_THEME_DIR . 'inc/class-astra-loop.php';
+require_once ASTRA_THEME_DIR . 'inc/class-astra-mobile-header.php';
+
+/**
+ * Functions and definitions.
+ */
+require_once ASTRA_THEME_DIR . 'inc/class-astra-after-setup-theme.php';
+
+// Required files.
+require_once ASTRA_THEME_DIR . 'inc/core/class-astra-admin-helper.php';
+
+require_once ASTRA_THEME_DIR . 'inc/schema/class-astra-schema.php';
+
+/* Setup API */
+require_once ASTRA_THEME_DIR . 'admin/includes/class-astra-learn.php';
+require_once ASTRA_THEME_DIR . 'admin/includes/class-astra-api-init.php';
+
+if ( is_admin() ) {
+	/**
+	 * Admin Menu Settings
+	 */
+	require_once ASTRA_THEME_DIR . 'inc/core/class-astra-admin-settings.php';
+	require_once ASTRA_THEME_DIR . 'admin/class-astra-admin-loader.php';
+	require_once ASTRA_THEME_DIR . 'inc/lib/astra-notices/class-bsf-admin-notices.php';
+}
+
+/**
+ * BSF Analytics.
+ */
+require_once ASTRA_THEME_DIR . 'admin/class-astra-bsf-analytics.php';
+
+/**
+ * Metabox additions.
+ */
+require_once ASTRA_THEME_DIR . 'inc/metabox/class-astra-meta-boxes.php';
+require_once ASTRA_THEME_DIR . 'inc/metabox/class-astra-meta-box-operations.php';
+require_once ASTRA_THEME_DIR . 'inc/metabox/class-astra-elementor-editor-settings.php';
+
+/**
+ * Customizer additions.
+ */
+require_once ASTRA_THEME_DIR . 'inc/customizer/class-astra-customizer.php';
+
+/**
+ * Astra Modules.
+ */
+require_once ASTRA_THEME_DIR . 'inc/modules/posts-structures/class-astra-post-structures.php';
+require_once ASTRA_THEME_DIR . 'inc/modules/related-posts/class-astra-related-posts.php';
+
+/**
+ * Compatibility
+ */
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-gutenberg.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-jetpack.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/woocommerce/class-astra-woocommerce.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/edd/class-astra-edd.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/lifterlms/class-astra-lifterlms.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/learndash/class-astra-learndash.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-beaver-builder.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-bb-ultimate-addon.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-contact-form-7.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-visual-composer.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-site-origin.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-gravity-forms.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-bne-flyout.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-ubermeu.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-divi-builder.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-amp.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-yoast-seo.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/surecart/class-astra-surecart.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-starter-content.php';
+require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-buddypress.php';
+require_once ASTRA_THEME_DIR . 'inc/addons/transparent-header/class-astra-ext-transparent-header.php';
+require_once ASTRA_THEME_DIR . 'inc/addons/breadcrumbs/class-astra-breadcrumbs.php';
+require_once ASTRA_THEME_DIR . 'inc/addons/scroll-to-top/class-astra-scroll-to-top.php';
+require_once ASTRA_THEME_DIR . 'inc/addons/heading-colors/class-astra-heading-colors.php';
+require_once ASTRA_THEME_DIR . 'inc/builder/class-astra-builder-loader.php';
+
+// Elementor Compatibility requires PHP 5.4 for namespaces.
+if ( version_compare( PHP_VERSION, '5.4', '>=' ) ) {
+	require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-elementor.php';
+	require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-elementor-pro.php';
+	require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-web-stories.php';
+}
+
+// Beaver Themer compatibility requires PHP 5.3 for anonymous functions.
+if ( version_compare( PHP_VERSION, '5.3', '>=' ) ) {
+	require_once ASTRA_THEME_DIR . 'inc/compatibility/class-astra-beaver-themer.php';
+}
+
+require_once ASTRA_THEME_DIR . 'inc/core/markup/class-astra-markup.php';
+
+/**
+ * Abilities API integration.
+ */
+require_once ASTRA_THEME_DIR . 'inc/abilities/bootstrap.php';
+
+/**
+ * Load deprecated functions
+ */
+require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-filters.php';
+require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-hooks.php';
+require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-functions.php';
+
+<?php
+/**
+ * The header for Astra Theme.
+ *
+ * This is the template that displays all of the <head> section and everything up until <div id="content">
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+?><!DOCTYPE html>
+<?php astra_html_before(); ?>
+<html <?php language_attributes(); ?>>
+<head>
+<?php astra_head_top(); ?>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<?php
+if ( apply_filters( 'astra_header_profile_gmpg_link', true ) ) {
+	?>
+	<link rel="profile" href="https://gmpg.org/xfn/11"> 
+	<?php
+}
+?>
+<?php wp_head(); ?>
+<?php astra_head_bottom(); ?>
+</head>
+
+<body <?php astra_schema_body(); ?> <?php body_class(); ?>>
+<?php astra_body_top(); ?>
+<?php wp_body_open(); ?>
+
+<a
+	class="skip-link screen-reader-text"
+	href="#content">
+		<?php echo esc_html( astra_default_strings( 'string-header-skip-link', false ) ); ?>
+</a>
+
+<div
+<?php
+	echo wp_kses_post(
+		astra_attr(
+			'site',
+			array(
+				'id'    => 'page',
+				'class' => 'hfeed site',
+			)
+		)
+	);
+	?>
+>
+	<?php
+	astra_header_before();
+
+	astra_header();
+
+	astra_header_after();
+
+	astra_content_before();
+	?>
+	<div id="content" class="site-content">
+		<div class="ast-container">
+		<?php astra_content_top(); ?>
+
+<?php
+/**
+ * The main template file.
+ *
+ * This is the most generic template file in a WordPress theme
+ * and one of the two required files for a theme (the other being style.css).
+ * It is used to display a page when nothing more specific matches a query.
+ * E.g., it puts together the home page when no home.php file exists.
+ *
+ * @link https://codex.wordpress.org/Template_Hierarchy
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+get_header(); ?>
+<?php if ( astra_page_layout() === 'left-sidebar' ) { ?>
+
+	<?php get_sidebar(); ?>
+
+<?php } ?>
+	<div id="primary" <?php astra_primary_class(); ?>>
+		<?php
+		astra_primary_content_top();
+
+		astra_content_loop();
+
+		astra_pagination();
+
+		astra_primary_content_bottom();
+		?>
+	</div><!-- #primary -->
+<?php
+if ( astra_page_layout() === 'right-sidebar' ) {
+
+	get_sidebar();
+
+}
+
+get_footer();
+
+<?php
+/**
+ * The template for displaying all pages.
+ *
+ * This is the template that displays all pages by default.
+ * Please note that this is the WordPress construct of pages
+ * and that other 'pages' on your WordPress site may use a
+ * different template.
+ *
+ * @link https://codex.wordpress.org/Template_Hierarchy
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+get_header(); ?>
+
+<?php if ( astra_page_layout() === 'left-sidebar' ) { ?>
+
+	<?php get_sidebar(); ?>
+
+<?php } ?>
+
+	<div id="primary" <?php astra_primary_class(); ?>>
+
+		<?php astra_primary_content_top(); ?>
+
+		<?php astra_content_page_loop(); ?>
+
+		<?php astra_primary_content_bottom(); ?>
+
+	</div><!-- #primary -->
+
+<?php if ( astra_page_layout() === 'right-sidebar' ) { ?>
+
+	<?php get_sidebar(); ?>
+
+<?php } ?>
+
+<?php get_footer(); ?>
+
+=== Astra ===
+Contributors: brainstormforce
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tags: custom-menu, custom-logo, entertainment, featured-images, full-width-template, one-column, two-columns, left-sidebar, e-commerce, right-sidebar, custom-colors, editor-style, featured-images, full-width-template, microformats, post-formats, rtl-language-support, theme-options, threaded-comments, translation-ready, blog
+Tested up to: 7.2
+Requires PHP: 5.3
+Stable tag: 4.14.6
+
+Astra is fast, fully customizable & beautiful WordPress theme suitable for blog, personal portfolio, business website and WooCommerce storefront.
+
+== Description ==
+
+Astra is fast, fully customizable & beautiful WordPress theme suitable for blog, personal portfolio, business website and WooCommerce storefront. It is very lightweight (less than 50KB on frontend) and offers unparalleled speed. Built with SEO in mind, Astra comes with Schema.org code integrated and is Native AMP ready so search engines will love your site.
+
+It offers special features and templates so it works perfectly with all page builders like Elementor, Beaver Builder, Visual Composer, SiteOrigin, Divi, etc. Some of the other features: # WooCommerce Ready # Responsive # RTL & Translation Ready # Extendible with premium addons # Regularly updated # Designed, Developed, Maintained & Supported by Brainstorm Force.
+
+Looking for a perfect base theme? Look no further. Astra is fast, fully customizable and WooCommerce ready theme that you can use for building any kind of website!
+
+The Astra WordPress theme is lightning-fast and highly customizable. It has over 1 million downloads and the only theme in the world with 6,000+ five-star reviews! 
+
+It’s ideal for professional web designers, solopreneurs, small businesses, eCommerce, membership sites and any type of website.
+
+It offers special features and templates so it works perfectly with all page builders like Spectra, Elementor, Beaver Builder, etc.
+
+Fast performance, clean code, mobile-first design and schema markup are all built-in, making the theme exceptionally SEO-friendly.
+
+It’s fully compatible with WooCommerce, SureCart and other eCommerce plugins and comes with lots of store-friendly features and templates.
+
+Astra also provides expert support for free users. A dedicated team of fully trained WordPress experts are on hand to help with every aspect of the theme.
+
+<a href="https://zipwp.org/themes/astra/" target="_blank">Try the live demo of Astra</a>
+
+== Installation ==
+
+= From within WordPress =
+1. Visit "Appearance > Themes > Add New"
+2. Search for "Astra"
+3. Install and activate
+
+== License ==
+
+Astra WordPress Theme, Copyright 2020 WPAstra.
+Astra is distributed under the terms of the GNU GPL.
+
+Astra is based on Underscores https://underscores.me/, (C) 2012-2020 Automattic, Inc.
+Underscores is distributed under the terms of the GNU GPL v2 or later.
+
+== Features ==
+
+= Appearance > Widgets =
+Astra has up to 4 widget area. 1 in your header, 1 for each sidebar and up to 2 in your footer.
+
+= Appearance > Customize =
+	- Site Identity: Hide your site title or tagline, and upload your own header.
+	- Layout: Change things like your container width, header layout, Header width, Custom menu item , sidebar layout and much more.
+	- Set footer layout there is a two footer layout layout 1 and layout 2. layout 1 is stack style and layout 2 is inline.
+	- Blog: Show the full post or excerpt, also show and hide blog post meta & adjust blog post width to default or custom.
+	- Single post:Set single post meta and adjust width to custom or default.
+	- Colors & background: Choose your default background color, body color, theme color and link color.
+	- Typography: Choose your default body font & set default font size to H1 to H6 tags, Site title, tagline & blog post title on archive page and single page.
+
+= ASTRA Child Theme =
+
+There are multiple ways you can use a child theme with the Astra Theme, Use any one method mentoned below to create a child theme or use a child theme we have created.
+
+1. Download the child theme from Github - https://github.com/brainstormforce/astra-child/releases/latest/
+2. More information on creating child theme. - https://developer.wordpress.org/themes/advanced-topics/child-themes/
+
+
+= Screenshot & WP-Preview Starter Content Licenses =
+
+Screenshot image is a collage of actual sites created using the Astra WordPress Theme.
+
+Icons used are all licensed under Massachusetts Institute of Technology ( MIT ) License ( https://heroicons.com )
+
+Illustrations used are all licensed under Creative Commons ( CC0 ) License ( https://gumroad.com/l/humaaans )
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/standing-24.png
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/sitting-2.png
+
+Hand-drawn illustrations used are created by Brainstorm Force and released under Creative Commons ( CC0 ) License.
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/girl-with-image-container.png
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/boy-with-code-container.png
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/web-browser.png
+
+Images used in the WordPress preview starter content are all licensed under Creative Commons ( CC0 ) License ( https://pxhere.com )
+
+The same site as screenshot can be imported from here https://websitedemos.net/web-design-agency-08/.
+
+For more information, refer to this document on how to create a page like in the screenshot - https://wpastra.com/docs/replicating-the-screenshot/.
+
+
+= Normalizing styles =
+
+Normalizing styles have been helped along thanks to the fine work of.
+Nicolas Gallagher and Jonathan Neal https://necolas.github.com/normalize.css/
+
+= Flexibility JS =
+
+Flexibility is a JavaScript polyfill for Flexbox By Jonathan Neal, 10up. (https://github.com/jonathantneal/flexibility)
+Licensed under MIT ( https://github.com/jonathantneal/flexibility/blob/master/LICENSE.md )
+
+= IcoMoon-Free =
+
+Astra icon font is based on IcoMoon-Free vector icon by Keyamoon.
+IcoMoon-Free vector icon destributed under trems of CC BY 4.0 or GPL. (https://creativecommons.org/licenses/by/4.0/ or https://www.gnu.org/licenses/gpl.html)
+Source: http://keyamoon.com/
+
+= Breadcrumb Trail =
+
+Astra default breadcrumb is based on Breadcrumb Trail by Justin Tadlock. (https://github.com/justintadlock/breadcrumb-trail)
+Breadcrumb Trail is distributed under the terms of the GNU GPL v2 or later.
+
+Underscores
+https://underscores.me/, (C) 2012-2020 Automattic, Inc., [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
+
+= Webfonts Loader =
+
+Astra local fonts feature is based on Webfonts Loader by WordPress Themes Team (WPTT). (https://github.com/WPTT/webfont-loader)
+Licensed under MIT ( https://github.com/WPTT/webfont-loader/blob/master/LICENSE )
+
+= WP Background Processing =
+
+Astra uses a modified version of WP Background Processing library for handling background tasks efficiently.
+Original library by Delicious Brains (https://github.com/deliciousbrains/wp-background-processing)
+Licensed under GNU GPL v2.0 or later.
+
+= Privacy Policy =
+
+Astra uses a YouTube video embedded in the Astra dashboard to provide helpful information and tutorials.
+Please note that YouTube may collect user data as outlined in their Privacy Policy (https://policies.google.com/privacy).
+No personal data is collected or stored by the Astra theme itself through this video embed.
+For more details on YouTube’s data collection, please refer to their Terms of Service (https://www.youtube.com/t/terms) and Privacy Policy (https://policies.google.com/privacy).
+
+== Frequently Asked Questions ==
+
+= How can I report a security bug? =
+
+We take plugin security extremely seriously. If you discover a security vulnerability, please report it in a safe and responsible manner.
+
+You can report the issue through our [Bug Bounty Program](https://brainstormforce.com/bug-bounty-program/).
+
+<?php
+/**
+ * The template for displaying search results pages.
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#search-result
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+get_header(); ?>
+
+<?php if ( astra_page_layout() === 'left-sidebar' ) { ?>
+
+	<?php get_sidebar(); ?>
+
+<?php } ?>
+
+	<div id="primary" <?php astra_primary_class(); ?>>
+
+		<?php astra_primary_content_top(); ?>
+
+		<?php astra_archive_header(); ?>
+
+		<?php astra_content_loop(); ?>		
+
+		<?php astra_pagination(); ?>
+
+		<?php astra_primary_content_bottom(); ?>
+
+	</div><!-- #primary -->
+
+<?php if ( astra_page_layout() === 'right-sidebar' ) { ?>
+
+	<?php get_sidebar(); ?>
+
+<?php } ?>
+
+<?php get_footer(); ?>
+
+<?php
+/**
+ * Search Form for Astra theme.
+ *
+ * @package     Astra
+ * @link        https://www.brainstormforce.com
+ * @since       Astra 3.3.0
+ */
+
+/**
+ * Adding argument checks to avoid rendering search-form markup from other places & to easily use get_search_form() function.
+ *
+ * @see https://themes.trac.wordpress.org/ticket/101061
+ * @since 3.6.1
+ */
+$astra_search_input_placeholder = isset( $args['input_placeholder'] ) ? $args['input_placeholder'] : astra_default_strings( 'string-search-input-placeholder', false );
+$astra_search_show_input_submit = isset( $args['show_input_submit'] ) ? $args['show_input_submit'] : true;
+$astra_search_data_attrs        = isset( $args['data_attributes'] ) ? $args['data_attributes'] : '';
+$astra_search_input_value       = isset( $args['input_value'] ) ? $args['input_value'] : '';
+// Check if live search is enabled & accordingly disabling browser search suggestion.
+$live_search  = astra_get_option( 'live-search' );
+$autocomplete = $live_search ? 'off' : '';
+$search_id    = 'search-field';
+if ( did_action( 'astra_sticky_header_markup' ) > 0 ) {
+	$search_id .= '-sticky';
+}
+?>
+<form role="search" method="get" class="search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+	<label for="search-field">
+		<span class="screen-reader-text"><?php echo esc_html__( 'Search for:', 'astra' ); ?></span>
+		<input
+			type="search"
+			id="<?php echo esc_attr( $search_id ); ?>"
+			class="search-field"
+			<?php echo $autocomplete ? 'autocomplete="' . esc_attr( $autocomplete ) . '"' : ''; ?>
+			<?php echo $astra_search_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Full attribute string built via `astra_search_field_toggle_data_attrs` filter, escaping it whole breaks the markup. ?>
+			placeholder="<?php echo esc_attr( $astra_search_input_placeholder ); ?>"
+			value="<?php echo esc_attr( $astra_search_input_value ); ?>"
+			name="s"
+			tabindex="-1">
+		<?php if ( class_exists( 'Astra_Icons' ) && Astra_Icons::is_svg_icons() ) { ?>
+			<button class="search-submit ast-search-submit" aria-label="<?php echo esc_attr__( 'Search Submit', 'astra' ); ?>">
+				<span hidden><?php echo esc_html__( 'Search', 'astra' ); ?></span>
+				<i><?php Astra_Icons::get_icons( 'search', true ); ?></i>
+			</button>
+		<?php } ?>
+	</label>
+	<?php if ( $astra_search_show_input_submit ) { ?>
+		<input type="submit" class="search-submit" value="<?php echo esc_attr__( 'Search', 'astra' ); ?>">
+	<?php } ?>
+</form>
+<?php
+
+# Security Policy
+
+Thank you for your interest in helping us improve the security of our open source products, websites and other properties.
+
+## How can I report a security bug?
+
+We take plugin security extremely seriously. If you discover a security vulnerability, please report it in a safe and responsible manner.
+
+You can report the issue through our [Bug Bounty Program](https://brainstormforce.com/bug-bounty-program/).
+
+<?php
+/**
+ * The sidebar containing the main widget area.
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+$astra_sidebar = apply_filters( 'astra_get_sidebar', 'sidebar-1' );
+
+echo '<div ';
+	echo wp_kses_post(
+		astra_attr(
+			'sidebar',
+			array(
+				'id'    => 'secondary',
+				'class' => join( ' ', astra_get_secondary_class() ),
+			)
+		)
+	);
+	echo '>';
+	?>
+
+	<div class="sidebar-main" <?php echo apply_filters( 'astra_sidebar_data_attrs', '', $astra_sidebar ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, Generic.Commenting.DocComment.MissingShort ?>>
+		<?php astra_sidebars_before(); ?>
+
+		<?php
+
+		if ( is_active_sidebar( $astra_sidebar ) ) {
+				dynamic_sidebar( $astra_sidebar );
+		}
+
+		astra_sidebars_after();
+		?>
+
+	</div><!-- .sidebar-main -->
+</div><!-- #secondary -->
+
+<?php
+/**
+ * The template for displaying all single posts.
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#single-post
+ *
+ * @package Astra
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+get_header(); ?>
+
+<?php if ( astra_page_layout() === 'left-sidebar' ) { ?>
+
+	<?php get_sidebar(); ?>
+
+<?php } ?>
+
+	<div id="primary" <?php astra_primary_class(); ?>>
+
+		<?php astra_primary_content_top(); ?>
+
+		<?php astra_content_loop(); ?>
+
+		<?php astra_primary_content_bottom(); ?>
+
+	</div><!-- #primary -->
+
+<?php if ( astra_page_layout() === 'right-sidebar' ) { ?>
+
+	<?php get_sidebar(); ?>
+
+<?php } ?>
+
+<?php get_footer(); ?>
+
+/**
+Theme Name: Astra
+Theme URI: https://wpastra.com/
+Author: Brainstorm Force
+Author URI: https://wpastra.com/about/?utm_source=theme_preview&utm_medium=author_link&utm_campaign=astra_theme
+Description: The Astra WordPress theme is lightning-fast and highly customizable. It has over 1 million downloads and the only theme in the world with 6,000+ five-star reviews! It’s ideal for professional web designers, solopreneurs, small businesses, eCommerce, membership sites and any type of website. It offers special features and templates so it works perfectly with all page builders like Spectra, Elementor, Beaver Builder, etc. Fast performance, clean code, mobile-first design and schema markup are all built-in, making the theme exceptionally SEO-friendly. It’s fully compatible with WooCommerce, SureCart and other eCommerce plugins and comes with lots of store-friendly features and templates. Astra also provides expert support for free users. A dedicated team of fully trained WordPress experts are on hand to help with every aspect of the theme. Try the live demo of Astra: https://zipwp.org/themes/astra/
+Version: 4.14.6
+Requires at least: 5.3
+WC requires at least: 3.0
+WC tested up to: 11.4.1
+Tested up to: 7.2
+Requires PHP: 5.3
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: astra
+Domain Path: /languages
+Tags: custom-menu, custom-logo, entertainment, one-column, two-columns, left-sidebar, e-commerce, right-sidebar, custom-colors, editor-style, featured-images, full-width-template, microformats, post-formats, rtl-language-support, theme-options, threaded-comments, translation-ready, blog
+AMP: true
+
+Astra WordPress Theme, Copyright 2020 WPAstra.
+Astra is distributed under the terms of the GNU GPL.
+
+Astra is based on Underscores https://underscores.me/, (C) 2012-2020 Automattic, Inc.
+Underscores is distributed under the terms of the GNU GPL v2 or later.
+
+Normalizing styles have been helped along thanks to the fine work of.
+Nicolas Gallagher and Jonathan Neal https://necolas.github.com/normalize.css/
+
+Astra icon font is based on IcoMoon-Free vector icon by Keyamoon.
+IcoMoon-Free vector icon distributed under terms of CC BY 4.0 or GPL. (https://creativecommons.org/licenses/by/4.0/ or https://www.gnu.org/licenses/gpl.html)
+Source: http://keyamoon.com/
+
+Flexibility is a JavaScript polyfill for Flexbox By Jonathan Neal, 10up. (https://github.com/jonathantneal/flexibility)
+Licensed under MIT ( https://github.com/jonathantneal/flexibility/blob/master/LICENSE.md )
+
+Screenshot image is a collage of actual sites created using the Astra WordPress Theme.
+
+Icons used in the Screenshot image are all licensed under Creative Commons ( CC BY 4.0 ) License ( https://fontawesome.com/license/free )
+https://fontawesome.com/v5.15/icons/store?style=solid
+https://fontawesome.com/v5.15/icons/shopping-cart?style=solid
+https://fontawesome.com/v5.15/icons/pen-square?style=solid
+https://fontawesome.com/v5.15/icons/user-tie?style=solid
+https://fontawesome.com/v5.15/icons/user-tie?style=solid
+
+Illustrations used in the Screenshot images are all licensed under Creative Commons ( CC0 ) License ( https://gumroad.com/l/humaaans )
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/standing-24.png
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/sitting-2.png
+
+Hand-drawn illustrations used are created by Brainstorm Force and released under Creative Commons ( CC0 ) License.
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/girl-with-image-container.png
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/boy-with-code-container.png
+https://websitedemos.net/web-design-agency-08/wp-content/uploads/sites/796/2021/05/web-browser.png
+
+The same site as screenshot can be imported from here https://websitedemos.net/web-design-agency-08/.
+
+For more information, refer to this document on how to create a page like in the screenshot - https://wpastra.com/docs/replicating-the-screenshot/.
+
+Astra default breadcrumb is based on Breadcrumb Trail by Justin Tadlock. (https://github.com/justintadlock/breadcrumb-trail)
+Breadcrumb Trail is distributed under the terms of the GNU GPL v2 or later.
+
+Astra local fonts feature is based on Webfonts Loader by WordPress Themes Team (WPTT). (https://github.com/WPTT/webfont-loader)
+Licensed under MIT ( https://github.com/WPTT/webfont-loader/blob/master/LICENSE )
+
+/* Note: The CSS files are loaded from assets/css/ folder. */
+
+{
+  "version": 2,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "name": "Theme Color 1",
+          "slug": "ast-global-color-0",
+          "color": "var(--ast-global-color-0)"
+        },
+        {
+          "name": "Theme Color 2",
+          "slug": "ast-global-color-1",
+          "color": "var(--ast-global-color-1)"
+        },
+        {
+          "name": "Theme Color 3",
+          "slug": "ast-global-color-2",
+          "color": "var(--ast-global-color-2)"
+        },
+        {
+          "name": "Theme Color 4",
+          "slug": "ast-global-color-3",
+          "color": "var(--ast-global-color-3)"
+        },
+        {
+          "name": "Theme Color 5",
+          "slug": "ast-global-color-4",
+          "color": "var(--ast-global-color-4)"
+        },
+        {
+          "name": "Theme Color 6",
+          "slug": "ast-global-color-5",
+          "color": "var(--ast-global-color-5)"
+        },
+        {
+          "name": "Theme Color 7",
+          "slug": "ast-global-color-6",
+          "color": "var(--ast-global-color-6)"
+        },
+        {
+          "name": "Theme Color 8",
+          "slug": "ast-global-color-7",
+          "color": "var(--ast-global-color-7)"
+        },
+        {
+          "name": "Theme Color 9",
+          "slug": "ast-global-color-8",
+          "color": "var(--ast-global-color-8)"
+        }
+      ]
+    },
+    "appearanceTools": true,
+    "spacing": {
+      "blockGap": true,
+      "margin": true,
+      "padding": true,
+      "units": ["%","px","em","rem","vh","vw"]
+      },
+    "typography": {
+      "customFontSize": true,
+      "customLineHeight": true,
+      "dropCap": true,
+      "fontSizes": [
+        {
+          "size": "13px",
+          "name": "Small",
+          "slug": "small"
+        },
+        {
+          "size": "20px",
+          "name": "Medium",
+          "slug": "medium"
+        },
+        {
+          "size": "36px",
+          "name": "Large",
+          "slug": "large"
+        },
+        {
+          "size": "42px",
+          "name": "Extra Large",
+          "slug": "x-large"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "var(--wp--custom--ast-content-width-size)",
+      "wideSize": "var(--wp--custom--ast-wide-width-size)",
+      "fullSize": "none"
+    }
+  },
+  "styles": {
+    "elements": {
+      "link": {
+          "typography": {
+            "textDecoration": "none"
+          }
+      }
+    }
+  }
+}
+
+{
+  "data": [
+    {
+      "name": "ast-main-header-display",
+      "type": [
+        "local"
+      ],
+      "group": "Layout Settings",
+      "target": [
+        "single"
+      ],
+      "gui": {
+        "display_name": "Primary Header",
+        "type": "select",
+        "values": [
+          {
+            "text": "Disabled",
+            "value": "disabled"
+          },
+          {
+            "text": "Enabled",
+            "value": "enabled"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+    {
+      "name": "site-post-title",
+      "type": [
+        "local"
+      ],
+      "group": "Layout Settings",
+      "target": [
+        "single"
+      ],
+      "gui": {
+        "display_name": "Post Title",
+        "type": "select",
+        "values": [
+          {
+            "text": "Disabled",
+            "value": "disabled"
+          },
+          {
+            "text": "Enabled",
+            "value": "enabled"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+    {
+      "name": "site-sidebar-layout",
+      "type": [
+        "local"
+      ],
+      "group": "Layout Settings",
+      "target": [
+        "single"
+      ],
+      "gui": {
+        "display_name": "Sidebar",
+        "type": "select",
+        "values": [
+          {
+            "text": "No Sidebar",
+            "value": "no-sidebar"
+          },
+          {
+            "text": "Left Sidebar",
+            "value": "left-sidebar"
+          },
+          {
+            "text": "Right Sidebar",
+            "value": "right-sidebar"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+    {
+      "name": "site-sidebar-layout",
+      "type": [
+        "global"
+      ],
+      "global_key" : "astra-settings",
+      "group": "Archive Layout Settings",
+      "target": [
+        "archive"
+      ],
+      "gui": {
+        "display_name": "Sidebar",
+        "type": "select",
+        "values": [
+          {
+            "text": "No Sidebar",
+            "value": "no-sidebar"
+          },
+          {
+            "text": "Left Sidebar",
+            "value": "left-sidebar"
+          },
+          {
+            "text": "Right Sidebar",
+            "value": "right-sidebar"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+    {
+      "name": "site-content-layout",
+      "type": [
+        "local"
+      ],
+      "group": "Layout Settings",
+      "target": [
+        "single"
+      ],
+      "gui": {
+        "display_name": "Content Layout",
+        "type": "select",
+        "values": [
+          {
+            "text": "Boxed",
+            "value": "boxed-container"
+          },
+          {
+            "text": "Content Boxed",
+            "value": "content-boxed-container"
+          },
+          {
+            "text": "Full Width / Stretched",
+            "value": "page-builder"
+          },
+          {
+            "text": "Full Width / Contained",
+            "value": "plain-container"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+	{
+      "name": "site-content-layout",
+      "type": [
+        "global"
+      ],
+      "global_key" : "astra-settings",
+      "group": "Archive Layout Settings",
+      "target": [
+        "archive"
+      ],
+      "gui": {
+        "display_name": "Content Layout",
+        "type": "select",
+        "values": [
+          {
+            "text": "Boxed",
+            "value": "boxed-container"
+          },
+          {
+            "text": "Content Boxed",
+            "value": "content-boxed-container"
+          },
+          {
+            "text": "Full Width / Stretched",
+            "value": "page-builder"
+          },
+          {
+            "text": "Full Width / Contained",
+            "value": "plain-container"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+    {
+      "name": "footer-sml-layout",
+      "type": [
+        "local"
+      ],
+      "group": "Layout Settings",
+      "target": [
+        "single"
+      ],
+      "gui": {
+        "display_name": "Small Footer",
+        "type": "select",
+        "values": [
+          {
+            "text": "Disabled",
+            "value": "disabled"
+          },
+          {
+            "text": "Enabled",
+            "value": "enabled"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+	{
+      "name": "footer-sml-layout",
+      "type": [
+        "global"
+      ],
+      "global_key" : "astra-settings",
+      "group": "Archive Layout Settings",
+      "target": [
+        "archive"
+      ],
+      "gui": {
+        "display_name": "Small Footer",
+        "type": "select",
+        "values": [
+          {
+            "text": "Disabled",
+            "value": "disabled"
+          }
+        ]
+      },
+      "default_value": "toolset_use_theme_setting"
+    },
+    {
+      "name": "astra_pagination_enabled",
+      "filter_method": "__return_false",
+      "type": [
+        "control_filters"
+      ],
+      "target": [
+        "archive"
+      ],
+      "group": "Disable Elements",
+      "gui": {
+        "display_name": "Pagination",
+        "type": "select",
+        "values": [
+          {
+            "text": "Enable",
+            "value": 0
+          },
+          {
+            "text": "Disable",
+            "value": 1
+          }
+        ]
+      },
+      "trigger_value": 1,
+      "default_value": 0
+    },
+    {
+      "name": "astra_the_title_enabled",
+      "filter_method": "__return_false",
+      "type": [
+        "control_filters"
+      ],
+      "target": [
+        "archive"
+      ],
+      "group": "Disable Elements",
+      "gui": {
+        "display_name": "Archive Title",
+        "type": "select",
+        "values": [
+          {
+            "text": "Enable",
+            "value": 0
+          },
+          {
+            "text": "Disable",
+            "value": 1
+          }
+        ]
+      },
+      "trigger_value": 1,
+      "default_value": 0
+    },
+    {
+      "name": "astra_featured_image_enabled",
+      "filter_method": "__return_false",
+      "type": [
+        "control_filters"
+      ],
+      "target": [
+        "single"
+      ],
+      "group": "Disable Elements",
+      "gui": {
+        "display_name": "Featured Image",
+        "type": "select",
+        "values": [
+          {
+            "text": "Enable",
+            "value": 0
+          },
+          {
+            "text": "Disable",
+            "value": 1
+          }
+        ]
+      },
+      "trigger_value": 1,
+      "default_value": 0
+    },
+    {
+      "name": "astra_single_post_meta_enabled",
+      "filter_method": "__return_false",
+      "type": [
+        "control_filters"
+      ],
+      "target": [
+        "single"
+      ],
+      "group": "Disable Elements",
+      "gui": {
+        "display_name": "Post meta information",
+        "type": "select",
+        "values": [
+          {
+            "text": "Enable",
+            "value": 0
+          },
+          {
+            "text": "Disable",
+            "value": 1
+          }
+        ]
+      },
+      "trigger_value": 1,
+      "default_value": 0
+    },
+    {
+      "name": "toolset_disable_read_more_for_excerpt",
+      "type": [
+        "toolset_custom"
+      ],
+      "group": "Disable Elements",
+      "target": [
+        "archive"
+      ],
+      "gui": {
+        "display_name": "Read more link in excerpt",
+        "type": "select",
+        "values": [
+          {
+            "text": "Disable",
+            "value": 1
+          },
+          {
+            "text": "Enable",
+            "value": 0
+          }
+        ]
+      },
+      "default_value": 0
+    }
+  ]
+}
+
+<wpml-config>
+	<custom-fields>
+		<custom-field action="copy">ast-main-header-display</custom-field>
+		<custom-field action="copy">ast-hfb-above-header-display</custom-field>
+		<custom-field action="copy">ast-hfb-below-header-display</custom-field>
+		<custom-field action="copy">ast-hfb-mobile-header-display</custom-field>
+		<custom-field action="copy">footer-adv-display</custom-field>
+		<custom-field action="copy">adv-header-id-meta</custom-field>
+		<custom-field action="copy">ast-above-header-display</custom-field>
+		<custom-field action="copy">ast-below-header-display</custom-field>
+		<custom-field action="copy">footer-sml-layout</custom-field>
+		<custom-field action="copy">stick-header-meta</custom-field>
+		<custom-field action="copy">header-main-stick-meta</custom-field>
+		<custom-field action="copy">header-above-stick-meta</custom-field>
+		<custom-field action="copy">header-below-stick-meta</custom-field>
+		<custom-field action="copy">site-post-title</custom-field>
+		<custom-field action="copy">site-sidebar-layout</custom-field>
+		<custom-field action="copy">site-content-layout</custom-field>
+		<custom-field action="copy">ast-featured-img</custom-field>
+		<custom-field action="copy">ast-breadcrumbs-content</custom-field>
+		<custom-field action="copy">theme-transparent-header-meta</custom-field>
+		<custom-field action="copy">ast-advanced-hook-layout</custom-field>
+		<custom-field action="copy">ast-advanced-hook-location</custom-field>
+		<custom-field action="copy">ast-advanced-hook-exclusion</custom-field>
+		<custom-field action="copy">ast-advanced-hook-users</custom-field>
+	</custom-fields>
+	<admin-texts>
+		<key name="astra-settings">
+			<key name="header-html-1"/>
+			<key name="header-html-2"/>
+			<key name="header-html-3"/>
+			<key name="header-html-4"/>
+			<key name="header-html-5"/>
+			<key name="header-html-6"/>
+			<key name="header-html-7"/>
+			<key name="header-html-8"/>
+			<key name="header-html-9"/>
+			<key name="header-html-10"/>
+			<key name="footer-html-1"/>
+			<key name="footer-html-2"/>
+			<key name="footer-html-3"/>
+			<key name="footer-html-4"/>
+			<key name="footer-html-5"/>
+			<key name="footer-html-6"/>
+			<key name="footer-html-7"/>
+			<key name="footer-html-8"/>
+			<key name="footer-html-9"/>
+			<key name="footer-html-10"/>
+			<key name="header-button1-text"/>
+			<key name="header-button2-text"/>
+			<key name="header-button3-text"/>
+			<key name="header-button4-text"/>
+			<key name="header-button5-text"/>
+			<key name="header-button6-text"/>
+			<key name="header-button7-text"/>
+			<key name="header-button8-text"/>
+			<key name="header-button9-text"/>
+			<key name="header-button10-text"/>
+			<key name="header-button1-link-option"/>
+			<key name="header-button2-link-option"/>
+			<key name="header-button3-link-option"/>
+			<key name="header-button4-link-option"/>
+			<key name="header-button5-link-option"/>
+			<key name="header-button6-link-option"/>
+			<key name="header-button7-link-option"/>
+			<key name="header-button8-link-option"/>
+			<key name="header-button9-link-option"/>
+			<key name="header-button10-link-option"/>
+			<key name="footer-button1-text"/>
+			<key name="footer-button2-text"/>
+			<key name="footer-button3-text"/>
+			<key name="footer-button4-text"/>
+			<key name="footer-button5-text"/>
+			<key name="footer-button6-text"/>
+			<key name="footer-button7-text"/>
+			<key name="footer-button8-text"/>
+			<key name="footer-button9-text"/>
+			<key name="footer-button10-text"/>
+			<key name="footer-button1-link-option"/>
+			<key name="footer-button2-link-option"/>
+			<key name="footer-button3-link-option"/>
+			<key name="footer-button4-link-option"/>
+			<key name="footer-button5-link-option"/>
+			<key name="footer-button6-link-option"/>
+			<key name="footer-button7-link-option"/>
+			<key name="footer-button8-link-option"/>
+			<key name="footer-button9-link-option"/>
+			<key name="footer-button10-link-option"/>
+			<key name="header-account-logged-out-text"/>
+			<key name="header-account-logged-in-text"/>
+			<key name="header-account-login-link"/>
+			<key name="header-account-logout-link"/>
+			<key name="header-main-rt-section-html"/>
+			<key name="header-main-rt-section-button-text"/>
+			<key name="header-main-rt-section-button-link"/>
+			<key name="header-main-menu-label"/>
+			<key name="mobile-header-menu-label"/>
+			<key name="blog-read-more-text"/>
+			<key name="blog-load-more-text"/>
+			<key name="blog-excerpt-marker"/>
+			<key name="blog-meta-author-avatar-prefix-label"/>
+			<key name="section-search-page-title-custom-title"/>
+			<key name="section-search-page-title-found-custom-description"/>
+			<key name="section-search-page-title-not-found-custom-description"/>
+			<key name="header-search-box-placeholder"/>
+			<key name="below-header-section-1-html"/>
+			<key name="below-header-section-2-html"/>
+			<key name="above-header-section-1-html"/>
+			<key name="above-header-section-2-html"/>
+			<key name="url"/>
+			<key name="shop-load-more-text"/>
+			<key name="product-sale-percent-value"/>
+			<key name="shop-filter-trigger-link"/>
+			<key name="related-posts-title"/>
+			<key name="footer-html-1"/>
+			<key name="footer-html-2"/>
+			<key name="footer-copyright-editor"/>
+			<key name="footer-sml-section-1-credit"/>
+			<key name="footer-sml-section-2-credit"/>
+			<key name="edd-archive-add-to-cart-button-text"/>
+			<key name="edd-archive-variable-button-text"/>
+			<key name="woo-cart-button-text"/>
+			<key name="single-product-shipping-text"/>
+			<key name="single-product-payment-text"/>
+			<key name="woo-header-cart-label-display"/>
+			<key name="ast-dynamic-archive-post-custom-title"/>
+			<key name="ast-dynamic-archive-post-custom-description"/>
+			<key name="ast-dynamic-archive-product-custom-title"/>
+			<key name="ast-dynamic-archive-product-custom-description"/>
+			<key name="ast-dynamic-archive-download-custom-title"/>
+			<key name="ast-dynamic-archive-download-custom-description"/>
+			<key name="ast-dynamic-archive-sc_product-custom-title"/>
+			<key name="ast-dynamic-archive-sc_product-custom-description"/>
+		</key>
+	</admin-texts>
+</wpml-config>
