@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout — GEARUP MOBILE</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap"><h1>Checkout</h1><p id="t" class="price"></p><form id="f"><input name="n" required placeholder="Naam" aria-label="Naam"><input name="p" type="tel" required placeholder="Phone" aria-label="Phone"><textarea name="a" required placeholder="Address aur shehar" aria-label="Address"></textarea><button class="cta">WhatsApp par order bhejein</button></form><p id="m"></p></main><script src="data.js"></script><script src="app.js"></script><script>$('t').textContent='Total: '+rs(total());
+$('f').onsubmit=e=>{e.preventDefault();if(!lines().length){$('m').textContent='Pehle cart mein product daalein.';return}
+const d=Object.fromEntries(new FormData(e.target)),id='GU'+Date.now().toString().slice(-6),list=lines().map(([i,q])=>items[i][0]+' x '+q).join(', ');
+const o=load('orders',[]);o.push({id,name:d.n,phone:d.p,list,total:total(),status:'Pending'});save('orders',o);
+send(`Order ${id} (COD)\n${list}\nTotal: ${rs(total())}\n${d.n}, ${d.p}\n${d.a}`);
+$('m').textContent='Order '+id+' tayyar hai. WhatsApp mein Send dabayein.'}</script></body></html>

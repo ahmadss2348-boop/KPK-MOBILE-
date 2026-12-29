@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEARUP Dashboard</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap">
+<h1>Dashboard</h1><div class="grid" id="stats"></div>
+<h1>Orders</h1><div class="scroll"><table id="orders"></table></div>
+<h1>Products</h1><div class="scroll"><table id="prods"></table></div>
+<h1>Naya product</h1><form id="f"><input name="n" required placeholder="Naam" aria-label="Naam"><input name="c" required placeholder="Category" aria-label="Category"><input name="p" type="number" min="1" required placeholder="Price" aria-label="Price"><input name="s" type="number" min="0" required placeholder="Stock" aria-label="Stock"><button class="cta">Product add karein</button></form>
+<br><button id="ex">data.js download karein</button></main>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const items=load('products',PRODUCTS),orders=load('orders',[]),S=['Pending','Shipped','Delivered','Cancelled'];
+function draw(){
+ const sales=orders.filter(o=>o.status==='Delivered').reduce((a,o)=>a+o.total,0);
+ $('stats').innerHTML=[['Orders',orders.length],['Pending',orders.filter(o=>o.status==='Pending').length],['Delivered sales','Rs '+sales.toLocaleString()],['Out of stock',items.filter(x=>x[3]<1).length]].map(x=>`<div class="card">${x[0]}<span class="price">${x[1]}</span></div>`).join('');
+ $('orders').innerHTML='<tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>'+orders.map((o,i)=>`<tr><td>${esc(o.id)}</td><td>${esc(o.name)}<br>${esc(o.phone)}</td><td>${esc(o.list)}</td><td>${o.total}</td><td><select aria-label="Status" onchange="orders[${i}].status=this.value;save('orders',orders);draw()">${S.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('');
+ $('prods').innerHTML='<tr><th>Naam</th><th>Price</th><th>Stock</th></tr>'+items.map((x,i)=>`<tr><td>${esc(x[0])}</td>${[2,3].map(k=>`<td><input type="number" min="0" value="${x[k]}" aria-label="${k==2?'Price':'Stock'}" onchange="items[${i}][${k}]=+this.value;save('products',items);draw()"></td>`).join('')}</tr>`).join('');
+}
+$('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));items.push([d.n,d.c,+d.p,+d.s,'📦']);save('products',items);e.target.reset();draw()};
+$('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['var PRODUCTS='+JSON.stringify(items)+';'],{type:'text/javascript'}));a.download='data.js';a.click()};
+draw();
+</script></body></html>
